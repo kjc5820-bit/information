@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소인수분해 단원 수업 로드맵</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .venn-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            position: absolute;
+            mix-blend-mode: multiply;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            flex-direction: column;
+        }
+        .factor-node {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            background-color: white;
+            border: 2px solid #4F46E5;
+            z-index: 10;
+        }
+        .prime-node {
+            background-color: #FCD34D; 
+            border-color: #F59E0B;
+            color: #78350F;
+        }
+        .branch-line {
+            position: absolute;
+            background-color: #CBD5E1;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header Section -->
+    <header class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-8 shadow-lg">
+        <div class="max-w-6xl mx-auto text-center">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">수학의 비밀 열쇠: 소인수분해</h1>
+            <p class="text-xl md:text-2xl font-light opacity-90">중학교 1학년 수와 연산 3차시 수업 로드맵</p>
+            <div class="mt-6 flex flex-wrap justify-center gap-4">
+                <span class="bg-white/20 px-4 py-2 rounded-full backdrop-blur-sm text-sm font-semibold">🎯 기초 개념 확립</span>
+                <span class="bg-white/20 px-4 py-2 rounded-full backdrop-blur-sm text-sm font-semibold">🎲 활동 중심 수업</span>
+                <span class="bg-white/20 px-4 py-2 rounded-full backdrop-blur-sm text-sm font-semibold">🧠 논리적 사고력</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto p-4 md:p-8 space-y-12">
+
+        <!-- Introduction -->
+        <section class="bg-white rounded-2xl shadow-md p-6 md:p-8 border-l-8 border-indigo-500">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">단원 개요</h2>
+            <p class="text-gray-600 leading-relaxed text-lg">
+                소인수분해는 숫자를 구성하는 가장 기본적인 요소인 <strong>'소수(Prime Number)'</strong>를 발견하고, 
+                이를 통해 수의 구조를 파악하는 단원입니다. 본 계획안은 추상적인 정의보다는 
+                <strong>'에라토스테네스의 체', '가지치기', '벤다이어그램'</strong> 등 시각적 활동을 통해 
+                학생들이 자연스럽게 개념을 체득하도록 설계되었습니다.
+            </p>
+        </section>
+
+        <!-- Session 1: Primes & Composites -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+            <div class="space-y-6">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-blue-500 p-4">
+                        <h3 class="text-xl font-bold text-white flex items-center">
+                            <span class="text-3xl mr-3">1</span> 1차시: 소수와 합성수
+                        </h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="mb-4 text-gray-600">
+                            <strong>학습 목표:</strong> 자연수 세계에서 '더 이상 쪼개지지 않는 수'인 소수를 찾아내고, 합성수와의 차이를 이해합니다.
+                        </p>
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                            <h4 class="font-bold text-blue-800 mb-2">🎲 핵심 활동: 에라토스테네스의 체</h4>
+                            <p class="text-sm text-blue-700 mb-3">1부터 50까지의 숫자 중 소수를 걸러내는 과정입니다. 2, 3, 5, 7의 배수를 지우면 소수만 남습니다.</p>
+                            
+                            <!-- Mini Grid Visualization of 1-30 -->
+                            <div class="grid grid-cols-6 gap-2 text-center text-sm font-bold">
+                                <!-- Row 1 -->
+                                <div class="p-1 bg-gray-200 text-gray-400 rounded">1</div>
+                                <div class="p-1 bg-yellow-400 text-yellow-900 rounded ring-2 ring-yellow-200">2</div>
+                                <div class="p-1 bg-yellow-400 text-yellow-900 rounded ring-2 ring-yellow-200">3</div>
+                                <div class="p-1 bg-gray-100 text-gray-400 rounded">4</div>
+                                <div class="p-1 bg-yellow-400 text-yellow-900 rounded ring-2 ring-yellow-200">5</div>
+                                <div class="p-1 bg-gray-100 text-gray-400 rounded">6</div>
+                                <!-- Row 2 -->
+                                <div class="p-1 bg-yellow-400 text-yellow-900 rounded ring-2 ring-yellow-200">7</div>
+                                <div class="p-1 bg-gray-100 text-gray-400 rounded">8</div>
+                                <div class="p-1 bg-gray-100 text-gray-400 rounded">9</div>
+                                <div class="p-1 bg-gray-100 text-gray-400 rounded">10</div>
+                                <div class="p-1 bg-yellow-400 text-yellow-900 rounded ring-2 ring-yellow-200">11</div>
+                                <div class="p-1 bg-gray-100 text-gray-400 rounded">12</div>
+                            </div>
+                            <p class="text-xs text-right mt-2 text-gray-500">*노란색이 소수(Prime)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart: Distribution of Numbers 1-50 -->
+            <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col justify-center">
+                <h4 class="text-lg font-bold text-gray-800 mb-2 text-center">1부터 50까지 수의 분포</h4>
+                <p class="text-sm text-gray-500 mb-6 text-center">대부분의 수는 합성수이며, 소수는 상대적으로 적습니다. 1은 소수도 합성수도 아닙니다.</p>
+                <div class="chart-container">
+                    <canvas id="primeDistributionChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Session 2: Exponents & Factorization -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+            <!-- Chart: Exponent Misconceptions -->
+            <div class="bg-white rounded-xl shadow-lg p-6 order-2 md:order-1 flex flex-col justify-center">
+                <h4 class="text-lg font-bold text-gray-800 mb-2 text-center">⚠️ 주의: 거듭제곱의 함정</h4>
+                <p class="text-sm text-gray-500 mb-6 text-center">학생들이 가장 자주 범하는 실수는 거듭제곱을 단순 곱셈으로 착각하는 것입니다.</p>
+                <div class="chart-container">
+                    <canvas id="exponentChart"></canvas>
+                </div>
+            </div>
+
+            <div class="space-y-6 order-1 md:order-2">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-amber-500 p-4">
+                        <h3 class="text-xl font-bold text-white flex items-center">
+                            <span class="text-3xl mr-3">2</span> 2차시: 거듭제곱과 소인수분해
+                        </h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="mb-4 text-gray-600">
+                            <strong>학습 목표:</strong> 거듭제곱의 표현을 익히고, 숫자를 소수들의 곱으로 분해(소인수분해)합니다.
+                        </p>
+                        
+                        <!-- Factor Tree Visualization (CSS Only) -->
+                        <div class="bg-amber-50 p-6 rounded-lg border border-amber-100 flex flex-col items-center relative h-64">
+                            <h4 class="font-bold text-amber-800 mb-4 w-full text-center">🌳 핵심 활동: 소인수분해 가지치기 (72)</h4>
+                            
+                            <!-- Level 1 -->
+                            <div class="factor-node" style="top: 40px;">72</div>
+                            <!-- Lines L1 -->
+                            <div class="branch-line" style="width: 2px; height: 30px; transform: rotate(-30deg); top: 75px; left: calc(50% - 10px);"></div>
+                            <div class="branch-line" style="width: 2px; height: 30px; transform: rotate(30deg); top: 75px; left: calc(50% + 10px);"></div>
+                            
+                            <!-- Level 2 -->
+                            <div class="absolute flex w-full justify-center gap-16" style="top: 100px;">
+                                <div class="factor-node">8</div>
+                                <div class="factor-node">9</div>
+                            </div>
+
+                            <!-- Lines L2 -->
+                            <div class="branch-line" style="width: 2px; height: 20px; transform: rotate(0deg); top: 140px; left: calc(50% - 40px);"></div> <!-- Under 8 -->
+                            <div class="branch-line" style="width: 2px; height: 20px; transform: rotate(0deg); top: 140px; left: calc(50% + 40px);"></div> <!-- Under 9 -->
+
+                            <!-- Level 3 -->
+                            <div class="absolute flex w-full justify-center gap-16" style="top: 160px;">
+                                <div class="factor-node prime-node">2³</div>
+                                <div class="factor-node prime-node">3²</div>
+                            </div>
+                            
+                            <p class="absolute bottom-2 text-sm font-bold text-amber-700">72 = 2³ × 3²</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Session 3: GCD & LCM -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+            <div class="space-y-6">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <div class="bg-emerald-500 p-4">
+                        <h3 class="text-xl font-bold text-white flex items-center">
+                            <span class="text-3xl mr-3">3</span> 3차시: 최대공약수와 최소공배수
+                        </h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="mb-4 text-gray-600">
+                            <strong>학습 목표:</strong> 소인수분해 결과를 이용하여 공통된 소인수(최대공약수)와 모든 소인수(최소공배수)를 구합니다.
+                        </p>
+                        <div class="bg-emerald-50 p-4 rounded-lg border border-emerald-100">
+                            <h4 class="font-bold text-emerald-800 mb-2">🔗 핵심 활동: 벤다이어그램 배치</h4>
+                            <p class="text-sm text-emerald-700 mb-4">두 수의 소인수를 벤다이어그램에 배치하여 겹치는 부분(최대공약수)을 시각적으로 확인합니다.</p>
+                            
+                            <!-- CSS Venn Diagram -->
+                            <div class="relative w-full h-64 flex justify-center items-center">
+                                <!-- Circle A (12) -->
+                                <div class="venn-circle bg-blue-400 text-white" style="left: calc(50% - 140px);">
+                                    <div class="mb-12">12의 소인수</div>
+                                    <div class="text-2xl font-mono">2</div>
+                                </div>
+                                <!-- Circle B (18) -->
+                                <div class="venn-circle bg-yellow-400 text-white" style="right: calc(50% - 140px);">
+                                    <div class="mb-12">18의 소인수</div>
+                                    <div class="text-2xl font-mono">3</div>
+                                </div>
+                                <!-- Intersection Label (Overlay) -->
+                                <div class="absolute z-10 font-bold text-white text-center" style="text-shadow: 0 1px 3px rgba(0,0,0,0.3);">
+                                    <div class="text-xs mb-1">최대공약수</div>
+                                    <div class="text-2xl font-mono">2 × 3 = 6</div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-xs text-gray-500 px-4 mt-[-20px]">
+                                <span>12 = 2² × 3</span>
+                                <span>18 = 2 × 3²</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visualization of GCD/LCM Concept (Abstract) -->
+            <div class="bg-white rounded-xl shadow-lg p-6 flex flex-col justify-center">
+                <h4 class="text-lg font-bold text-gray-800 mb-4 text-center">실생활 활용 예시</h4>
+                <div class="grid grid-cols-1 gap-4">
+                    <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-2xl mr-4">🚌</div>
+                        <div>
+                            <h5 class="font-bold text-gray-700">최소공배수 (LCM)</h5>
+                            <p class="text-sm text-gray-500">두 버스가 동시에 출발하는 시간 계산하기 (배차 간격)</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center p-4 bg-gray-50 rounded-lg">
+                        <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-2xl mr-4">🧱</div>
+                        <div>
+                            <h5 class="font-bold text-gray-700">최대공약수 (GCD)</h5>
+                            <p class="text-sm text-gray-500">직사각형 벽을 남김없이 채우는 가장 큰 타일 크기 구하기</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teacher's Tips Footer -->
+        <section class="bg-gray-800 text-gray-200 rounded-2xl p-8">
+            <h2 class="text-2xl font-bold text-white mb-6 border-b border-gray-600 pb-2">💡 선생님을 위한 수업 꿀팁</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-700 p-4 rounded-lg">
+                    <h3 class="font-bold text-yellow-400 mb-2">✨ 용어 정리</h3>
+                    <p class="text-sm">소수(Decimal)와 소수(Prime)의 혼동을 막기 위해 <strong>'바탕이 되는 수'</strong>라는 의미를 강조해주세요.</p>
+                </div>
+                <div class="bg-gray-700 p-4 rounded-lg">
+                    <h3 class="font-bold text-red-400 mb-2">⚡ 오개념 방지</h3>
+                    <p class="text-sm">거듭제곱은 곱셈이 아닙니다! '밑'과 '지수'의 역할을 퀴즈로 반복 확인하는 것이 필수입니다.</p>
+                </div>
+                <div class="bg-gray-700 p-4 rounded-lg">
+                    <h3 class="font-bold text-blue-400 mb-2">🌍 실생활 연결</h3>
+                    <p class="text-sm">타일 붙이기나 버스 배차 간격 등 구체적인 상황을 제시하여 수학의 유용성을 느끼게 해주세요.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 text-gray-400 text-sm">
+        <p>2026 중학교 1학년 수학 교육과정 지원 자료</p>
+    </footer>
+
+    <script>
+        // --- Utility: Label Wrapping Logic ---
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + 1 + words[i].length <= 16) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        // --- Shared Chart Options ---
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                tooltip: {
+                    backgroundColor: 'rgba(30, 41, 59, 0.9)',
+                    padding: 12,
+                    titleFont: { size: 14, family: "'Noto Sans KR', sans-serif" },
+                    bodyFont: { size: 13, family: "'Noto Sans KR', sans-serif" },
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                },
+                legend: {
+                    position: 'bottom',
+                    labels: {
+                        font: { family: "'Noto Sans KR', sans-serif" },
+                        padding: 20
+                    }
+                }
+            }
+        };
+
+        // --- Chart 1: Prime vs Composite Distribution (1-50) ---
+        const ctx1 = document.getElementById('primeDistributionChart').getContext('2d');
+        const labels1 = ["소수 (Primes)", "합성수 (Composites)", "1 (Neither)"];
+        
+        new Chart(ctx1, {
+            type: 'doughnut',
+            data: {
+                labels: labels1.map(l => wrapLabel(l)),
+                datasets: [{
+                    data: [15, 34, 1], // Count within 1-50
+                    backgroundColor: [
+                        '#F59E0B', // Amber (Prime)
+                        '#CBD5E1', // Gray (Composite)
+                        '#EF4444'  // Red (1)
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                ...commonOptions,
+                cutout: '60%',
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: {
+                        ...commonOptions.plugins.legend,
+                        position: 'right'
+                    }
+                }
+            }
+        });
+
+        // --- Chart 2: Exponent Misconceptions ---
+        const ctx2 = document.getElementById('exponentChart').getContext('2d');
+        const labels2 = ["2의 3제곱 vs 2x3", "3의 2제곱 vs 3x2", "5의 2제곱 vs 5x2"];
+        
+        new Chart(ctx2, {
+            type: 'bar',
+            data: {
+                labels: labels2.map(l => wrapLabel(l)),
+                datasets: [
+                    {
+                        label: '거듭제곱 값 (정답)',
+                        data: [8, 9, 25],
+                        backgroundColor: '#4F46E5', // Indigo
+                        borderRadius: 4
+                    },
+                    {
+                        label: '단순 곱셈 값 (오답)',
+                        data: [6, 6, 10],
+                        backgroundColor: '#E2E8F0', // Light Gray
+                        borderRadius: 4,
+                        borderWidth: 2,
+                        borderColor: '#94A3B8',
+                        borderDash: [5, 5]
+                    }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#F1F5F9' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
